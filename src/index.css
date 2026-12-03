@@ -1,6 +1,8 @@
 /* Tailwind v4 + shadcn. As regras do site (styles/site.css) ficam fora de camadas e por isso
    prevalecem sobre o reset do Tailwind: o visual da landing continua o mesmo. */
 @import "tailwindcss";
+/* Site sempre claro: as classes dark: só valeriam com data-theme="dark", que o site nunca define */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 :root{
   --radius:.625rem;

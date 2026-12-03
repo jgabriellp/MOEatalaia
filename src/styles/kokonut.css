@@ -37,7 +37,6 @@
 .topo-calm{display:block;min-height:0;background:transparent;color:inherit}
 .topo-calm > section{position:relative;z-index:1}
 .topo-calm canvas{color:var(--teal);opacity:.45!important}
-@media (prefers-color-scheme:dark){.topo-calm canvas{opacity:.35!important}}
 
 /* Botões com texto que desliza: mantêm o .btn do site; só o rótulo anima */
 .btn.group{gap:0}
