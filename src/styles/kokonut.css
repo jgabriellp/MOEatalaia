@@ -1,0 +1,45 @@
+/* ---- Componentes do KokonutUI ajustados à identidade da MOE ---- */
+
+/* Carrossel da equipe (Início)
+   Abre já com --n cards inteiros e uma pontinha do próximo (--peek, fração de um card) na borda direita,
+   o convite para deslizar. A largura do card sai da largura do trilho, então a pontinha é sempre "um tiquinho". */
+.team-rail{--n:4;--peek:.16;--rail-gap:20px;position:relative}
+@media (min-width:1600px){.team-rail{--n:5}}
+@media (max-width:959px){.team-rail{--n:3;--peek:.2}}
+@media (max-width:599px){.team-rail{--n:1;--peek:.22;--rail-gap:14px}}
+.rail-bar{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:-12px 0 4px}
+.rail-count{margin-right:6px;font-size:var(--fs-caption);font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.rail-arrow{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;transition:border-color .16s var(--ease-std),transform .12s var(--ease-out),opacity .16s}
+.rail-arrow svg{width:20px;height:20px}
+@media (hover:hover){.rail-arrow:not(:disabled):hover{border-color:var(--muted)}}
+.rail-arrow:active:not(:disabled){transform:scale(.94)}
+.rail-arrow:disabled{opacity:.4;cursor:default}
+/* O trilho vai até a borda da tela (é por ali que a pontinha aparece); o primeiro card alinha com o texto */
+.rail-scroller{margin-inline:calc(50% - 50vw + var(--sbw,0px) / 2);overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding-block:18px 8px;outline:none;container-type:inline-size}
+.rail-scroller::-webkit-scrollbar{display:none}
+.rail-scroller:focus-visible{box-shadow:inset 0 0 0 3px var(--sky)}
+.rail-scroller[data-dragging="true"]{scroll-snap-type:none;cursor:grabbing}
+@media (pointer:fine){.rail-scroller{cursor:grab;user-select:none}}
+.rail-scroller{--rail-pad:max(20px,calc(50cqw - var(--wrap)/2 + 20px));scroll-padding-inline:var(--rail-pad)}
+.rail-track{list-style:none;margin:0;display:flex;width:max-content;gap:var(--rail-gap);padding:0 var(--rail-pad)}
+/* n cards + n vãos + a pontinha ocupam a largura visível a partir da coluna (sem teto: a pontinha fica sempre pequena) */
+.rail-card{flex:none;scroll-snap-align:start;width:calc((100cqw - var(--rail-pad) - var(--n) * var(--rail-gap)) / (var(--n) + var(--peek)))}
+.rail-card .person{gap:8px}
+.rail-photo{overflow:hidden;border-radius:16px;margin-bottom:6px;background:#e6e8ec}
+.rail-photo .ph{margin:0;border-radius:0;pointer-events:none}
+.rail-info{display:grid;gap:8px}
+
+/* Entrada única: os cards sobem de leve em sequência curta quando o carrossel aparece */
+.team-rail.will-reveal .rail-card{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out);transition-delay:calc(min(var(--i),4) * 70ms)}
+.team-rail.will-reveal.is-in .rail-card{opacity:1;transform:none}
+
+/* Fundo topográfico: só no trecho "Um lugar tranquilo…" até "Marque sua consulta…", bem discreto */
+.topo-calm{display:block;min-height:0;background:transparent;color:inherit}
+.topo-calm > section{position:relative;z-index:1}
+.topo-calm canvas{color:var(--teal);opacity:.45!important}
+@media (prefers-color-scheme:dark){.topo-calm canvas{opacity:.35!important}}
+
+/* Botões com texto que desliza: mantêm o .btn do site; só o rótulo anima */
+.btn.group{gap:0}
+.btn.group > span > span{gap:10px}
+

@@ -1,0 +1,28 @@
+/* Tailwind v4 + shadcn. As regras do site (styles/site.css) ficam fora de camadas e por isso
+   prevalecem sobre o reset do Tailwind: o visual da landing continua o mesmo. */
+@import "tailwindcss";
+
+:root{
+  --radius:.625rem;
+  --background:var(--bg);
+  --foreground:var(--fg);
+}
+@theme inline{
+  --color-background:var(--background);
+  --color-foreground:var(--foreground);
+  --color-brand-teal:var(--teal);
+  --color-brand-sky:var(--sky);
+  --color-brand-indigo:var(--indigo);
+  --color-wa:var(--wa);
+  --radius-lg:var(--radius);
+}
+/* Igual ao invólucro da página publicada antes da migração */
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding:0}
+/* O reset do Tailwind tira o sublinhado padrão dos links e alguns ajustes de formulário do navegador;
+   aqui eles voltam ao padrão, como na versão original (utilitários do Tailwind continuam valendo por cima). */
+@layer base{
+  a{text-decoration:revert}
+  input,select,textarea,button{letter-spacing:revert;font-feature-settings:revert;font-variation-settings:revert}
+}
