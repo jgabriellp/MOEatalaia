@@ -102,6 +102,7 @@ export default function App({ inicioSlots, headerButton }: { inicioSlots?: Inici
             <div><h2>Contato</h2><ul><li><WaLink msg={MSG.ola}>WhatsApp (79) 99853-5757</WaLink></li><li><a href="tel:+557930858876">Fixo (79) 3085-8876</a></li><li>moeatalaia@gmail.com</li></ul></div>
             <div><h2>Redes</h2><ul>
               <li><a href="https://www.instagram.com/moeatalaia/" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href="https://www.tiktok.com/@moeatalaia" target="_blank" rel="noopener">TikTok</a></li>
               <li><a href="https://www.facebook.com/moeatalaia" target="_blank" rel="noopener">Facebook</a></li>
               <li><a href="https://www.youtube.com/channel/UCzzVVVllURSV9x7to1fF39Q" target="_blank" rel="noopener">YouTube</a></li>
               <li><a href="https://www.google.com/search?q=moe+atalaia+aracaju" target="_blank" rel="noopener">Avaliações no Google</a></li>

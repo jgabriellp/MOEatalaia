@@ -43,7 +43,7 @@ export function Especialistas({ hidden, filter, setFilter }: { hidden: boolean; 
       <section className="page-head">
         <div className="wrap">
           <h1 tabIndex={-1}>Encontre o profissional certo para você</h1>
-          <p className="lead">São 22 especialidades no mesmo endereço. Escolha o tipo de atendimento, toque no que você precisa e veja quem atende. Se não souber por onde começar, a recepção indica.</p>
+          <p className="lead">São {SPECS.length} especialidades no mesmo endereço. Escolha o tipo de atendimento, toque no que você precisa e veja quem atende. Se não souber por onde começar, a recepção indica.</p>
         </div>
       </section>
       <section className="block" style={{ paddingTop: 36 }}>

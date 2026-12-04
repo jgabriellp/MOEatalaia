@@ -159,8 +159,8 @@ export function FacaParte({ hidden }: { hidden: boolean }) {
           <div className="head"><h2>Escolha o formato que cabe na sua agenda</h2></div>
           <div className="cols3">
             <div className="card"><span className="k">Para quem tem agenda cheia</span><h3>Sala exclusiva</h3><p className="muted">Um consultório só seu, com a sua identidade, disponível em todos os horários.</p></div>
-            <div className="card"><span className="k">Para quem atende em dias fixos</span><h3>Turno fixo</h3><p className="muted">Reserve manhãs, tardes ou noites certas da semana e pague apenas por elas.</p></div>
-            <div className="card"><span className="k">Para quem está começando</span><h3>Por hora</h3><p className="muted">Use a sala só quando tiver paciente marcado. Ideal para testar a região sem compromisso.</p></div>
+            <div className="card"><span className="k">Para quem atende em dias fixos</span><h3>Turno fixo</h3><p className="muted">Reserve manhãs ou tardes certas da semana e pague apenas por elas. O turno da tarde se estende até a noite.</p></div>
+            <div className="card"><span className="k">Para quem está começando</span><h3>Por hora</h3><p className="muted">Use a sala só quando tiver paciente marcado. Ideal para testar a região.</p></div>
           </div>
         </div>
       </section>
@@ -174,10 +174,12 @@ export function FacaParte({ hidden }: { hidden: boolean }) {
               <li>Recepção para acolher seus pacientes</li>
               <li>Internet a cabo e Wi-Fi liberado</li>
               <li>Divulgação nas redes sociais da MOE</li>
-              <li>Agenda digital compartilhada</li>
-              <li>Página com o seu perfil no site</li>
+              <li>Agenda digital compartilhada*</li>
+              <li>Presença no site</li>
               <li>Agendamento on-line para seus pacientes</li>
+              <li>Liberdade para definir os valores dos seus serviços</li>
             </ul>
+            <p className="muted" style={{ marginTop: 14, fontSize: "var(--fs-small)" }}>* Somente para quem tem turno fixo.</p>
           </div>
           <div className="card" style={{ padding: 30 }}>
             <h3>Contas que deixam de ser suas</h3>

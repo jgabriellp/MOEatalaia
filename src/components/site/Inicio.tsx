@@ -51,12 +51,23 @@ function useFacade(photoRef: React.RefObject<HTMLDivElement | null>) {
     if (img.complete) layout(); else img.addEventListener("load", layout);
     let ro: ResizeObserver | null = null;
     if (typeof ResizeObserver !== "undefined") { ro = new ResizeObserver(layout); ro.observe(img); } else window.addEventListener("resize", layout);
-    // Desenha só na primeira vez que a Início aparece; depois fica assentado
+    // Desenha uma vez, quando a foto entra na tela (no celular ela fica abaixo do texto); depois fica assentado
+    let io: IntersectionObserver | null = null;
     if (!reduce) {
-      box.classList.add("play");
-      els[els.length - 1].lb.addEventListener("animationend", () => box.classList.remove("play"), { once: true });
+      const play = () => {
+        box.classList.add("play");
+        els[els.length - 1].lb.addEventListener("animationend", () => box.classList.remove("play"), { once: true });
+      };
+      if (typeof IntersectionObserver === "undefined") play();
+      else {
+        box.classList.add("wait");
+        io = new IntersectionObserver(([en]) => {
+          if (en.isIntersecting) { io!.disconnect(); box.classList.remove("wait"); play(); }
+        }, { threshold: 0.45 });
+        io.observe(photo);
+      }
     }
-    return () => { ro?.disconnect(); window.removeEventListener("resize", layout); img.removeEventListener("load", layout); box.remove(); key.remove(); };
+    return () => { io?.disconnect(); ro?.disconnect(); window.removeEventListener("resize", layout); img.removeEventListener("load", layout); box.remove(); key.remove(); };
   }, [photoRef]);
 }
 
@@ -134,7 +145,7 @@ export function Inicio({ hidden, onSpec, slots = {} }: { hidden: boolean; onSpec
               <a className="btn btn-ghost" href="#especialistas">Conhecer os especialistas</a>
             </div>
             <div className="facts">
-              <span><strong>+20</strong> especialidades</span>
+              <span><strong>{SPECS.length}</strong> especialidades</span>
               <span><strong>Seg a sex</strong> 8h às 20h · <strong>Sáb</strong> 8h às 12h</span>
               <span><strong>Estacionamento</strong> e acessibilidade</span>
             </div>
@@ -151,7 +162,7 @@ export function Inicio({ hidden, onSpec, slots = {} }: { hidden: boolean; onSpec
       <section className="block" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="head">
-            <h2>{slots.pillarsTitle ?? "Três frentes de cuidado, uma só equipe"}</h2>
+            <h2>{slots.pillarsTitle ?? "Três frentes de cuidado"}</h2>
             <p className="lead">Os três traços do nosso símbolo representam o que fazemos: cuidar da sua saúde, da sua autoestima e do seu equilíbrio. Toque numa especialidade para ver quem atende.</p>
           </div>
           <div className="pillars">
@@ -167,7 +178,7 @@ export function Inicio({ hidden, onSpec, slots = {} }: { hidden: boolean; onSpec
             </article>
             <article className="pillar c-bem">
               <h3>Bem-estar</h3>
-              <p className="muted">Apoio emocional, terapias integrativas e cuidados que ajudam você a viver melhor no dia a dia.</p>
+              <p className="muted">Apoio emocional nas três fases da vida, terapias integrativas e cuidados que ajudam você a viver melhor no dia a dia.</p>
               <PillarList area="bem" onSpec={onSpec} />
             </article>
           </div>

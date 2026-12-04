@@ -26,23 +26,18 @@ export const SPECS: Spec[] = (
     ["clinico", "Clínico geral", "medicos", ["saude"]],
     ["psiquiatria", "Psiquiatria e saúde mental", "medicos", ["saude", "bem"]],
     ["dentista", "Dentista clínico", "dentistas", ["saude"]],
-    ["endodontia", "Endodontia (canal)", "dentistas", ["saude"]],
     ["implantes", "Implantes dentários", "dentistas", ["saude"]],
     ["ortodontia", "Ortodontia (aparelho)", "dentistas", ["saude", "beleza"]],
     ["periodontia", "Periodontia (gengiva)", "dentistas", ["saude"]],
     ["protese", "Prótese e reabilitação oral", "dentistas", ["saude", "beleza"]],
     ["odontopediatria", "Odontopediatria", "dentistas", ["saude"]],
-    ["bucomaxilo", "Cirurgia bucomaxilofacial", "dentistas", ["saude"]],
     ["fisioterapia", "Fisioterapia", "terapias", ["saude"]],
-    ["fonoaudiologia", "Fonoaudiologia", "terapias", ["saude"]],
+    ["fisio-pelvica", "Fisioterapia pélvica", "terapias", ["saude"]],
     ["nutricao", "Nutrição e nutrição esportiva", "terapias", ["saude"]],
     ["psicologia", "Psicologia", "terapias", ["bem"]],
-    ["terapia-familiar", "Terapia familiar", "terapias", ["bem"]],
-    ["psicopedagogia", "Psicopedagogia", "terapias", ["bem"]],
     ["acupuntura", "Acupuntura", "terapias", ["bem"]],
-    ["quiropraxia", "Quiropraxia", "terapias", ["bem"]],
+    ["terapia-oriental", "Terapia oriental", "terapias", ["bem"]],
     ["taichi", "Tai Chi Chuan", "terapias", ["bem"]],
-    ["podologia", "Podologia", "terapias", ["bem"]],
     ["estetica", "Estética facial e corporal", "estetica", ["beleza"]],
     ["harmonizacao", "Harmonização facial", "estetica", ["beleza"]],
   ] as [string, string, GroupId, Area[]][]
@@ -60,34 +55,28 @@ export type Person = {
 };
 export const TEAM: Person[] = (
   [
-    ["Dra. Érika Cavalcante", "Dentista: ortodontia e implantodontia", "erika", ["ortodontia", "implantes"], true],
+    ["Dra. Érika Cavalcante", "Dentista: ortodontia, implantes e prótese", "erika", ["ortodontia", "implantes", "protese"], true],
     ["Dr. Yan Menezes", "Dentista clínico geral", "yan", ["dentista"], true],
     ["Dra. Letícia Ferreira", "Dentista: harmonização orofacial", "leticia", ["harmonizacao"], true, "dentistas"],
-    ["Dra. Olendina Gama", "Dentista e esteta: tratamento de estrias", "olendina", ["dentista", "estetica"], true],
+    ["Dra. Olendina Gama", "Dentista: periodontia e tratamento de estrias", "olendina", ["dentista", "periodontia", "estetica"], true],
     ["Dr. Onasis", "Implantodontista", "onasis", ["implantes"], true],
-    ["Dr. Luiz Guilherme", "Ortodontista", "luiz", ["ortodontia"], true],
-    ["Dr. Anísio", "Psiquiatra", "anisio", ["psiquiatria"], true],
     ["Dra. Rúbia Fernanda", "Médica: clínica geral e saúde mental", "rubia", ["clinico", "psiquiatria"], true],
     ["Dr. Hernandes", "Fisioterapeuta", "hernandes", ["fisioterapia"], true],
     ["Laís", "Fisioterapeuta", "lais", ["fisioterapia"], true],
-    ["Ranna", "Nutricionista", "ranna", ["nutricao"], true],
-    ["Julia", "Nutricionista", "julia", ["nutricao"], true],
-    ["Aline Prado", "Esteticista e terapeuta oriental", "aline", ["estetica"], true],
+    ["Júlia Maia", "Nutricionista", "julia", ["nutricao"], true],
+    ["Aline Prado", "Esteticista e terapeuta oriental", "aline", ["estetica", "terapia-oriental"], true],
     ["Paula Costa", "Estética facial e corporal", "paula", ["estetica"], true],
+    ["Ana Paula Cardoso", "Esteticista", "anapaulacardoso", ["estetica"], true],
     ["Kelly Farias", "Biomédica: estética corporal", "kelly", ["estetica"], true],
-    ["Caio Robert", "Estética facial e corporal", "caio", ["estetica"], true],
-    ["Marcela Teti", "Psicóloga", "marcela", ["psicologia"], true],
     ["Cristina Marques", "Psicóloga infantojuvenil e de gestantes", "cristina", ["psicologia"], true],
     ["Denilda", "Psicóloga", "denilda", ["psicologia"], true],
     ["Mônica", "Psicóloga", "monica", ["psicologia"], true],
     ["Cíntia", "Psicóloga", "cintia", ["psicologia"], true],
     ["Bárbara", "Psicóloga", "barbara", ["psicologia"], true],
-    ["Caroline", "Terapeuta familiar", "caroline", ["terapia-familiar"], true],
+    ["Thaislane Fraga", "Odontopediatra", "thaislane", ["odontopediatria"], true],
     ["Lucieyde", "Acupunturista", "lucieyde", ["acupuntura"], true],
     ["Wilson Moromizato", "Sensei de Tai Chi Chuan", "wilson", ["taichi"], true],
-    ["Rosa Cecília", "Psicopedagoga", "rosa", ["psicopedagogia"], true],
     ["Cássia Muniz", "Psicóloga", "cassia", ["psicologia"], true],
-    ["Ana Paula", "Psicopedagoga", "anapaula", ["psicopedagogia"], true],
     // Atua nos procedimentos da clínica; não é agendado direto pelo paciente
     ["Dr. Arthur", "Anestesista", "arthur", [], false, "medicos"],
   ] as [string, string, string, string[], boolean, GroupId?][]
@@ -116,8 +105,8 @@ export function groupsOf(p: Person): GroupId[] {
 }
 export const peopleFor = (specId: string) => TEAM.filter((p) => p.specs.indexOf(specId) > -1);
 
-// Profissionais sem "Dr." no nome: Caio e Wilson são homens
-const MALE: Record<string, true> = { caio: true, wilson: true };
+// Profissionais sem "Dr." no nome: Wilson é homem
+const MALE: Record<string, true> = { wilson: true };
 function withName(p: Person) {
   const art = /^Dr\. /.test(p.name) || MALE[p.key] ? "o" : "a";
   return art + " " + p.name;
@@ -126,14 +115,16 @@ export function bookMsg(p: Person) {
   return "Olá! Vim pelo site da MOE Atalaia e gostaria de marcar uma consulta com " + withName(p) + " (" + p.role.toLowerCase() + ").\n\nQuais são os próximos horários disponíveis?";
 }
 
-// ---- Fotos das salas (Faça parte): 8 ambientes diferentes, com legenda ----
+// ---- Fotos das salas (Faça parte): 10 ambientes diferentes, com legenda ----
 export const ROOMS: [number, string][] = [
   [66, "Recepção e sala de espera"],
   [67, "Consultório odontológico equipado"],
   [14, "Consultório com mesa e maca"],
-  [24, "Sala com maca e bancada"],
-  [29, "Consultório com mesa e poltronas"],
+  [24, "Sala com maca e mesa"],
+  [29, "Consultório com mesa e poltrona"],
   [44, "Sala com maca e pia"],
-  [37, "Sala ampla com poltronas"],
-  [46, "Sala reservada para conversa"],
+  [80, "Consultório com mesa e poltronas"],
+  [81, "Sala com poltrona e pia"],
+  [82, "Sala com sofá"],
+  [83, "Sala com maca e bancada"],
 ];

@@ -166,7 +166,7 @@ nav.main a[aria-current="page"]{color:var(--fg);background:var(--surface-2)}
 .gallery .wide{grid-column:span 2}
 @media (max-width:860px){.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}}
 .rooms{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 12px}
-@media (min-width:720px){.rooms{grid-template-columns:repeat(4,1fr);gap:24px 16px}}
+@media (min-width:960px){.rooms{grid-template-columns:repeat(5,1fr);gap:24px 16px}}
 .rooms figure{margin:0;display:grid;gap:8px}
 .rooms img{border-radius:10px;aspect-ratio:3/2;object-fit:cover;width:100%}
 .rooms figcaption{font-size:var(--fs-small);color:var(--muted);line-height:1.4}
@@ -355,16 +355,16 @@ footer .legal{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255
 .hero-tag .now b{display:inline;font:inherit;font-weight:700;color:var(--fg)}
 .hero-tag > div{display:grid}
 .facade-key{display:none}
-/* Celular e tablet: só pontos numerados na foto, legenda embaixo */
+.facade.wait line,.facade.wait .pt,.facade.wait .lb{opacity:0}
+/* Celular e tablet: as mesmas setas e etiquetas, em tamanho menor */
 .hero-tag{z-index:2}
 @media (max-width:959px){
   .hero-tag{position:static;margin-top:12px;max-width:none;box-shadow:none}
-  .facade line,.facade .lb{display:none}
-  .facade .pt{width:22px;height:22px;margin:-11px 0 0 -11px;background:#12303d;display:grid;place-items:center}
-  .facade .pt b{display:block;color:#fff;font:700 .75rem/1 var(--font-body);font-variant-numeric:tabular-nums}
-  .facade-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin:12px 0 0;padding:0;list-style:none;font-size:var(--fs-caption);color:var(--muted)}
-  .facade-key li{display:flex;gap:8px;align-items:baseline}
-  .facade-key b{color:var(--fg);font-variant-numeric:tabular-nums}
+}
+@media (max-width:599px){
+  .facade .pt{width:10px;height:10px;margin:-5px 0 0 -5px}
+  .facade .lb{padding:4px 8px;border-radius:8px;font-size:.75rem}
+  .facade .lb small{font-size:.6875rem}
 }
 
 /* Menos movimento: sem deslocamentos nem desenhos; ficam as mudanças de cor e um fade curto na troca de aba */

@@ -24,7 +24,7 @@ createRoot(document.getElementById("root")!).render(
         ctaButton: slide("Agendar pelo WhatsApp"),
         pillarsTitle: (
           <MarkerText as="span" gap={0}>
-            Três frentes de cuidado, <Mark type="highlight" color="rgba(92,192,202,.42)">uma só equipe</Mark>
+            Três frentes de <Mark type="highlight" color="rgba(92,192,202,.42)">cuidado</Mark>
           </MarkerText>
         ),
         wrapCalm: (children) => (
