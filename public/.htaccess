@@ -1,0 +1,28 @@
+# Site MOE Atalaia (estático) na HostGator. A Vercel ignora este arquivo.
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Sempre HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Cópia do site antigo (WordPress) guardada no servidor: não fica acessível
+RewriteRule ^_site-antigo(/|$) - [R=404,L]
+
+# Links antigos do WordPress que não existem mais vão para a página inicial
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ / [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+# A página sempre busca a versão mais nova; arquivos com hash no nome ficam em cache
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<If "%{REQUEST_URI} =~ m#^/assets/#">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</If>
+</IfModule>
