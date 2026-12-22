@@ -57,7 +57,7 @@ export const TEAM: Person[] = (
   [
     ["Dra. Érika Cavalcante", "Dentista: ortodontia, implantes e prótese", "erika", ["ortodontia", "implantes", "protese"], true],
     ["Dr. Yan Menezes", "Dentista clínico geral", "yan", ["dentista"], true],
-    ["Dra. Letícia Ferreira", "Dentista: harmonização orofacial", "leticia", ["harmonizacao"], true, "dentistas"],
+    ["Dra. Letícia Ferreira", "Dentista clínica geral e harmonização orofacial", "leticia", ["dentista", "harmonizacao"], true],
     ["Dra. Olendina Gama", "Dentista: periodontia e tratamento de estrias", "olendina", ["dentista", "periodontia", "estetica"], true],
     ["Dr. Onasis", "Implantodontista", "onasis", ["implantes"], true],
     ["Dra. Rúbia Fernanda", "Médica: clínica geral e saúde mental", "rubia", ["clinico", "psiquiatria"], true],
@@ -77,8 +77,7 @@ export const TEAM: Person[] = (
     ["Lucieyde", "Acupunturista", "lucieyde", ["acupuntura"], true],
     ["Wilson Moromizato", "Sensei de Tai Chi Chuan", "wilson", ["taichi"], true],
     ["Cássia Muniz", "Psicóloga", "cassia", ["psicologia"], true],
-    // Atua nos procedimentos da clínica; não é agendado direto pelo paciente
-    ["Dr. Arthur", "Anestesista", "arthur", [], false, "medicos"],
+    ["Dr. Arthur", "Anestesista", "arthur", [], true, "medicos"],
   ] as [string, string, string, string[], boolean, GroupId?][]
 ).map(([name, role, key, specs, book, group]) => ({ name, role, key, specs, book, group }));
 

@@ -175,7 +175,7 @@ export function FacaParte({ hidden }: { hidden: boolean }) {
               <li>Internet a cabo e Wi-Fi liberado</li>
               <li>Divulgação nas redes sociais da MOE</li>
               <li>Agenda digital compartilhada*</li>
-              <li>Presença no site</li>
+              <li>Presença no site*</li>
               <li>Agendamento on-line para seus pacientes</li>
               <li>Liberdade para definir os valores dos seus serviços</li>
             </ul>
